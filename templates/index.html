@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Odds AI Pro V17</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Odds AI Pro V17</h1>
+      <p>Playwright 제거 / 안정형 실시간 수집 / 2폴더 6개 조합</p>
+    </header>
+
+    <section class="panel controls">
+      <label>종목</label>
+      <select id="sport">
+        <option value="all">전체</option>
+        <option value="soccer">축구</option>
+        <option value="baseball">야구</option>
+        <option value="basketball">농구</option>
+        <option value="volleyball">배구</option>
+        <option value="hockey">하키</option>
+        <option value="american_football">미식축구</option>
+      </select>
+
+      <label>분석 시간</label>
+      <select id="minutes">
+        <option value="60">1시간</option>
+        <option value="120">2시간</option>
+        <option value="360">6시간</option>
+        <option value="720">12시간</option>
+        <option value="1440" selected>24시간</option>
+      </select>
+
+      <button id="gamesBtn">오늘 경기</button>
+      <button id="analyzeBtn" class="primary">AI 분석</button>
+    </section>
+
+    <section id="status" class="status"></section>
+    <section id="results" class="results"></section>
+  </main>
+
+  <script>
+    window.AUTO_REFRESH_SECONDS = {{ auto_refresh|default(60) }};
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: Odds-AI-v17-stable-live
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
